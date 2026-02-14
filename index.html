@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Maryam ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:'Cairo',sans-serif;
+text-align:center;
+color:white;
+overflow-x:hidden;
+background:linear-gradient(135deg,#1a001f,#330033,#1a001f);
+}
+
+/* قلوب */
+.heart{
+position:fixed;
+top:-10px;
+font-size:20px;
+animation:fall linear infinite;
+}
+@keyframes fall{
+to{transform:translateY(110vh);}
+}
+
+/* تاج */
+.crown{font-size:40px;margin-top:40px}
+
+/* نبض */
+@keyframes pulse{
+0%{transform:scale(1)}
+50%{transform:scale(1.08)}
+100%{transform:scale(1)}
+}
+.pulse{animation:pulse 2s infinite}
+
+/* اسم */
+.name{
+font-size:40px;
+font-weight:bold;
+animation:glowColor 4s infinite alternate;
+}
+@keyframes glowColor{
+0%{text-shadow:0 0 15px #ff4da6}
+50%{text-shadow:0 0 25px #00ffff}
+100%{text-shadow:0 0 25px #ff0000}
+}
+
+/* اطار */
+.box{
+width:360px;
+margin:60px auto;
+padding:30px;
+border-radius:25px;
+background:rgba(255,255,255,0.08);
+box-shadow:0 0 30px #ff4da6;
+}
+
+input{
+padding:12px;
+width:90%;
+border:none;
+border-radius:10px;
+margin-top:15px;
+text-align:center;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:25px;
+background:#ff0077;
+color:white;
+cursor:pointer;
+font-size:15px;
+display:block;
+margin:25px auto;
+transition:0.3s;
+}
+button:hover{background:#ff4da6}
+
+/* عداد */
+.countdown{
+display:flex;
+justify-content:center;
+gap:15px;
+margin-top:30px;
+flex-wrap:wrap;
+}
+.count-box{
+background:rgba(255,255,255,0.15);
+padding:15px;
+border-radius:20px;
+width:90px;
+box-shadow:0 0 20px #ff4da6;
+}
+
+/* ألبوم */
+.gallery{
+display:flex;
+align-items:center;
+justify-content:center;
+margin-top:20px;
+}
+.gallery img{
+width:260px;
+height:320px;
+border-radius:20px;
+object-fit:cover;
+transition:0.5s;
+}
+.arrow{
+font-size:30px;
+cursor:pointer;
+margin:0 15px;
+text-shadow:0 0 15px #ff4da6;
+}
+.zoom{transform:scale(1.07)}
+
+/* ظرف هادئ */
+.overlay{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.85);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+.envelope{
+width:380px;
+background:linear-gradient(135deg,#fce4ec,#f8bbd0);
+border-radius:25px;
+padding:25px;
+box-shadow:0 0 40px rgba(255,255,255,0.4);
+animation:pop 0.4s ease;
+color:#4a004a;
+}
+
+@keyframes pop{
+from{transform:scale(0.6);opacity:0}
+to{transform:scale(1);opacity:1}
+}
+
+.envelope video{
+width:100%;
+border-radius:15px;
+margin-bottom:15px;
+}
+
+.envelope-text{
+line-height:1.9;
+white-space:pre-line;
+text-align:right;
+font-weight:bold;
+}
+
+footer{
+margin:60px 0 20px;
+font-size:14px;
+opacity:0.8;
+}
+
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<script>
+for(let i=0;i<20;i++){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(5+Math.random()*5)+"s";
+document.body.appendChild(heart);
+}
+</script>
+
+<!-- المرحلة الأولى -->
+<div id="loginPage" class="box">
+<div class="crown">👑</div>
+<div class="name pulse">مريم</div>
+<div class="pulse">Maryam</div>
+<p>كل سنة وانتي روحي ❤️</p>
+<p>عيد حب سعيد يا أجمل حاجة في حياتي ✨</p>
+
+<input type="password" id="password" placeholder="24/2/2010">
+<button onclick="checkPassword()">ادخلي يا قلبي</button>
+
+<div style="margin-top:25px;font-size:30px;cursor:pointer;" onclick="openSmallEnvelope()">💌</div>
+</div>
+
+<!-- المرحلة الثانية -->
+<div id="mainPage" class="hidden">
+
+<h1 class="pulse">احلى عيد حب مع مريم ❤️</h1>
+
+<audio autoplay loop>
+<source src="mainsong.mp3">
+</audio>
+
+<div class="countdown">
+<div class="count-box"><span id="days">572</span><br>يوم</div>
+<div class="count-box"><span id="hours">16</span><br>ساعة</div>
+<div class="count-box"><span id="minutes">900</span><br>دقيقة</div>
+<div class="count-box"><span id="seconds">50</span><br>ثانية</div>
+</div>
+
+<h3>مش تنسي تقلبي في البومك يا قلبي 🎁💋</h3>
+
+<div class="gallery">
+<span class="arrow" onclick="prev()">❮</span>
+<img id="photo" src="img1.jpg">
+<span class="arrow" onclick="next()">❯</span>
+</div>
+
+<audio id="albumAudio"></audio>
+
+<h2 class="pulse">حبك حياة</h2>
+
+<img src="extra1.jpg" width="200">
+<h3>انتي قلبي ❤️</h3>
+
+<img src="extra2.jpg" width="200">
+<h3>انتي روحي ✨</h3>
+
+<button onclick="openVideo()">عيد حب سعيد</button>
+<button onclick="openLove()">دوسي لا تستعجلي 😂</button>
+<button onclick="openLetter()">رساله لقلبك💞</button>
+
+<footer>جميع الحقوق محفوظة من فواز</footer>
+
+</div>
+
+<div id="popup" class="hidden"></div>
+
+<script>
+
+/* باسورد */
+function checkPassword(){
+if(document.getElementById("password").value.trim()==="24/2/2010"){
+document.getElementById("loginPage").style.display="none";
+document.getElementById("mainPage").style.display="block";
+startCounter();
+}
+}
+
+/* العداد المعدل فقط */
+function startCounter(){
+let days=572;
+let hours=16;
+let minutes=900;
+let seconds=50;
+
+setInterval(()=>{
+seconds++;
+if(seconds>=60){seconds=0;minutes++;}
+if(minutes>=60){minutes=0;hours++;}
+if(hours>=24){hours=0;days++;}
+
+document.getElementById("days").innerText=days;
+document.getElementById("hours").innerText=hours;
+document.getElementById("minutes").innerText=minutes;
+document.getElementById("seconds").innerText=seconds;
+},1000);
+}
+
+/* الألبوم */
+let images=[
+{img:"img1.jpg",sound:"sound1.mp3"},
+{img:"img2.jpg",sound:"sound2.mp3"},
+{img:"img3.jpg",sound:"sound3.mp3"},
+{img:"img4.jpg",sound:"sound4.mp3"},
+{img:"img5.jpg",sound:"sound5.mp3"},
+{img:"img6.jpg",sound:"sound6.mp3"}
+];
+let i=0;
+function show(){
+let img=document.getElementById("photo");
+let audio=document.getElementById("albumAudio");
+img.src=images[i].img;
+img.classList.add("zoom");
+setTimeout(()=>img.classList.remove("zoom"),400);
+audio.src=images[i].sound;
+audio.play();
+}
+function next(){i=(i+1)%images.length;show();}
+function prev(){i=(i-1+images.length)%images.length;show();}
+
+/* ظرف صغير */
+function openSmallEnvelope(){
+openPopup("انتي نور حياتي يا مريم ❤️✨");
+}
+
+/* فيديو */
+function openVideo(){
+openPopup(`<video controls><source src="video.mp4"></video>`);
+}
+
+/* ظرف حب */
+function openLove(){
+openPopup("<div class='envelope-text pulse'>بحبك يا مريومه قلبي ❤️</div>");
+}
+
+/* الرسالة الطويلة */
+function openLetter(){
+document.getElementById("popup").className="";
+document.getElementById("popup").innerHTML=
+`<div class="overlay"><div class="envelope">
+<div id="typed" class="envelope-text"></div>
+<button onclick="closePopup()">إغلاق</button>
+</div></div>`;
+typeText();
+}
+
+function openPopup(content){
+document.getElementById("popup").className="";
+document.getElementById("popup").innerHTML=
+`<div class="overlay"><div class="envelope">${content}
+<button onclick="closePopup()">إغلاق</button>
+</div></div>`;
+}
+
+function closePopup(){
+document.getElementById("popup").className="hidden";
+document.getElementById("popup").innerHTML="";
+}
+
+function typeText(){
+let text=`احب اقولك النهارده بتاريخ 2026/2/14 📆
+كل عيد وانت عيدي ينور عيني 🥹💋
+وتكوني مراتي وفي بيت واحد يارب 😍💋 كل يوم واحنا مع بعض يروحي ومافيش حاجه تفرقنا 💍🫶🏻
+انك اغلا حاجه عندي ف الدنيا 🌎👌🏻 أقسم بالله ولا في حد يملأ مكانك ف عيني ولا قلبي يست البنات 🫵🏻😍 واتخانقنا كتير مع بعض وسبنا بعض بس رجعنا لبعض واحسن 🌚😍
+ومهما كلمتك بحب عمري مقدر اوصف حبي ليكي عشان الحب أفعال 😉🥹 وماتزعليش مني في يوم علي حاجه أنا عملتها ♥️♥️🤩 عشان أنا عمري مزعلت منك يست البنات 💍🫵🏻 وبحبك يا ام العيال 🫵🏻😍
+وعايزك تعرفي انك كدا كدا حاجه اساسيه في حياتي ويومي مش بيكمل غير بيكي 🥹🤩 وبحبك يا الغلا من حياتي 💋💋💋
+عشان انت كيوتههه وقمر يفراوليه يجميل انت 🌚🫵🏻🌎 وكل سنه وانت طيبه يروح قلبي 🌚❤️`;
+
+let j=0;
+let target=document.getElementById("typed");
+function typing(){
+if(j<text.length){
+target.innerHTML+=text.charAt(j);
+j++;
+setTimeout(typing,25);
+}
+}
+typing();
+}
+
+</script>
+
+</body>
+</html>
